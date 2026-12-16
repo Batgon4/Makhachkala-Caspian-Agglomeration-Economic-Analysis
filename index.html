@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Махачкалинско-Каспийская агломерация</title>
+    <style>
+        /* Базовые настройки */
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --accent-color: #005b82; 
+            --sidebar-width: 300px;
+        }
+
+        html {
+            scroll-behavior: smooth; 
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.55;
+        }
+
+        /* Боковая панель навигации */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: #ffffff;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            padding: 35px 20px;
+            box-sizing: border-box;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .sidebar h1 {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+            line-height: 1.3;
+        }
+
+        .nav-links { list-style: none; padding: 0; margin: 0; }
+        .nav-links li { margin-bottom: 10px; }
+        .nav-links a {
+            text-decoration: none; color: #777; font-size: 0.95rem;
+            transition: all 0.3s ease; display: block; padding: 9px 10px;
+            border-radius: 8px; border-left: 3px solid transparent;
+        }
+        .nav-links a:hover { color: var(--accent-color); background-color: #f0f4f8; }
+        .nav-links a.active {
+            color: var(--accent-color); font-weight: bold;
+            background-color: #e6f0f5; border-left: 3px solid var(--accent-color);
+        }
+
+        /* Основной контент */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 0 7% 40px 7%;
+            max-width: 1150px;
+        }
+
+        /* ================= ГЛАВНАЯ СТРАНИЦА (HERO) ================= */
+        .hero-section {
+            min-height: 90vh; /* Чуть меньше 100vh, чтобы было видно начало следующего блока */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e6f0f5 100%);
+            border-radius: 0 0 24px 24px;
+            margin-bottom: 40px;
+            padding: 30px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .hero-section h1 {
+            font-size: 3.6rem;
+            color: var(--accent-color);
+            margin: 0 0 15px 0;
+            line-height: 1.1;
+            font-weight: 800;
+            max-width: 900px;
+        }
+
+        .hero-section p {
+            font-size: 1.25rem;
+            color: #555;
+            max-width: 720px;
+            margin-bottom: 30px;
+        }
+
+        .btn-start {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 91, 130, 0.3);
+        }
+
+        .btn-start:hover {
+            background-color: #004a6b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 91, 130, 0.4);
+        }
+
+        /* ================= СЕКЦИИ И ТЕКСТ ================= */
+        .story-section {
+            min-height: auto; /* Убрали растягивание на 80vh */
+            display: block;
+            margin-bottom: 45px; /* Умеренный отступ между блоками */
+        }
+
+        .author-tag {
+            display: inline-block; 
+            background: linear-gradient(135deg, #005b82 0%, #0088cc 100%);
+            color: white; 
+            padding: 6px 20px; 
+            border-radius: 30px;
+            font-size: 0.85rem; 
+            margin-bottom: 15px; 
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 91, 130, 0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        h2 { font-size: 2.3rem; color: #1a1a1a; margin: 0 0 15px 0; line-height: 1.2; }
+        h3 { font-size: 1.5rem; color: #1a1a1a; margin: 25px 0 12px 0; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; }
+        p { font-size: 1.05rem; color: #555; max-width: 800px; margin: 0 0 15px 0; }
+
+        .image-container {
+            width: 100%; background: white; padding: 12px;
+            border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            box-sizing: border-box; margin-top: 15px;
+        }
+        .image-container img { width: 100%; height: auto; display: block; border-radius: 8px; }
+        .image-caption { text-align: center; font-size: 0.95rem; color: #555; margin-top: 10px; font-style: italic; font-weight: 500;}
+
+        /* Статистика */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 15px; margin: 20px 0; }
+        .stat-card {
+            background: white; padding: 20px 15px; border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;
+            border-top: 4px solid var(--accent-color); transition: transform 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-4px); }
+        .stat-number { font-size: 2rem; font-weight: 800; color: var(--accent-color); line-height: 1; margin-bottom: 8px; }
+        .stat-label { font-size: 0.88rem; color: #666; line-height: 1.3; }
+
+        /* Списки и карточки */
+        .data-list { list-style: none; padding: 0; margin: 15px 0; }
+        .data-list li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 1.02rem; color: #444; }
+        .data-list li::before { content: "■"; color: var(--accent-color); position: absolute; left: 0; top: 2px; font-size: 0.8em; }
+        .enterprise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 15px 0; }
+        .enterprise-card { background: white; padding: 12px 16px; border-radius: 8px; border-left: 4px solid #f39c12; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+        .enterprise-card h4 { margin: 0 0 6px 0; font-size: 1.05rem; color: #333; }
+        .enterprise-card p { margin: 0; font-size: 0.9rem; color: #666; line-height: 1.4; }
+
+        /* Чередующиеся карточки */
+        .content-row { display: flex; align-items: center; gap: 30px; margin-bottom: 35px; }
+        .content-row.reverse { flex-direction: row-reverse; }
+        .text-col { flex: 1; }
+        .image-col { flex: 1.15; }
+        
+        /* Бейджи */
+        .badge-container { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .badge {
+            background: #e6f0f5; color: var(--accent-color);
+            padding: 4px 12px; border-radius: 20px; font-size: 0.88rem; font-weight: bold;
+        }
+        .badge.star { background: #fff3cd; color: #856404; } 
+        
+        .badge.geo-blue { 
+            background: #e0f0ff; 
+            color: #005b82; 
+            border: 2px solid #005b82; 
+        }
+        .badge.geo-red { 
+            background: #ffe5e5; 
+            color: #cc0000; 
+            border: 2px solid #cc0000; 
+        }
+
+        .conclusion-box {
+            background: #ffffff;
+            border-left: 6px solid var(--accent-color);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            line-height: 1.45;
+        }
+
+        /* ================= ФИНАЛЬНАЯ СТРАНИЦА ================= */
+        .final-section {
+            min-height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: white;
+            border-radius: 24px;
+            padding: 45px 35px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.05);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            border-top: 8px solid var(--accent-color);
+        }
+
+        .final-section h2 { font-size: 2.7rem; margin-bottom: 15px; }
+        .final-section p { font-size: 1.15rem; color: #555; max-width: 780px; margin-bottom: 30px; }
+
+        .authors-list {
+            display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 15px;
+        }
+        .author-item {
+            background: var(--bg-color); padding: 12px 22px; border-radius: 12px;
+            font-weight: 600; color: var(--accent-color); box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .university-info {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px dashed #e0e0e0;
+            font-size: 0.95rem;
+            color: #666;
+            max-width: 700px;
+        }
+
+        .btn-top {
+            margin-top: 30px; display: inline-block; text-decoration: none; color: #777;
+            font-weight: 600; border-bottom: 2px solid #ddd; padding-bottom: 4px; transition: all 0.3s ease;
+        }
+        .btn-top:hover { color: var(--accent-color); border-color: var(--accent-color); }
+
+        /* Анимация */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .sidebar { width: 100%; height: auto; position: sticky; padding: 12px 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+            .sidebar h1 { display: none; }
+            .nav-links { display: flex; overflow-x: auto; gap: 8px; }
+            .nav-links li { margin-bottom: 0; }
+            .nav-links a { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; padding: 6px 10px; font-size: 0.85rem; }
+            .nav-links a.active { border-left: none; border-bottom: 3px solid var(--accent-color); }
+            .main-content { margin-left: 0; padding: 20px 15px 30px 15px; }
+            .hero-section { min-height: 80vh; padding: 20px; }
+            .hero-section h1 { font-size: 2.2rem; }
+            .hero-section p { font-size: 1.05rem; }
+            h2 { font-size: 1.7rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .content-row, .content-row.reverse { flex-direction: column; gap: 15px; margin-bottom: 25px; }
+            .text-col, .image-col { width: 100%; flex: none; }
+            .conclusion-box { font-size: 1.05rem; padding: 18px; }
+            .final-section { padding: 30px 20px; }
+            .final-section h2 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Боковая панель навигации -->
+    <nav class="sidebar">
+        <h1>Махачкалинско-<br>Каспийская<br>агломерация</h1>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Главная</a></li>
+            <li><a href="#topic1">1. Экономическая ситуация</a></li>
+            <li><a href="#topic2">2. Анализ рабочих мест</a></li>
+            <li><a href="#topic3">3. ОЭЗ и индустриальные парки</a></li>
+            <li><a href="#topic4">4. Коммерческая инфраструктура</a></li>
+            <li><a href="#topic5">5. Влияние рельефа</a></li>
+            <li><a href="#conclusion">Заключение</a></li>
+        </ul>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        
+        <!-- ================= ГЛАВНАЯ СТРАНИЦА ================= -->
+        <section id="home" class="hero-section">
+            <h1 class="fade-in">Махачкалинско-<br>Каспийская агломерация</h1>
+            <p class="fade-in">Как море, горы и экономика сформировали уникальный облик столицы Дагестана. Погрузитесь в пространственный анализ ключевых сфер жизни региона.</p>
+            <a href="#topic1" class="btn-start fade-in">Исследовать агломерацию ↓</a>
+        </section>
+
+        <!-- ================= СЮЖЕТ 1 ================= -->
+        <section id="topic1" class="story-section">
+            <div class="fade-in">
+                <span class="author-tag">Сюжет 1 • Зубенко</span>
+                <h2>Экономическая ситуация в республике и агломерации</h2>
+                <p>Махачкалинско-Каспийская агломерация выступает ключевым экономическим центром Республики Дагестан. Для понимания её структуры важно проанализировать, как распределяются финансовые потоки и где сосредоточены главные отрасли.</p>
+                
+                <p><strong>Финансовый оборот отраслей.</strong> Торговля является абсолютным лидером по объёму выручки. Промышленность и строительство также играют значительную роль, формируя основной экономический каркас территории.</p>
+                <div class="image-container">
+                    <img src="Images/egor_1.png" alt="Финансовый оборот отраслей">
+                    <div class="image-caption">Финансовый оборот отраслей</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="fade-in">
+                <p><strong>Структура занятости.</strong> Если посмотреть на распределение по числу занятости, картина подтверждает тренды: почти половина (48%) рабочих мест приходится на сферу торговли. На строительство и транспорт приходится ещё по 12% и 8% соответственно.</p>
+                <div class="image-container">
+                    <img src="Images/egor_2.png" alt="Структура занятости">
+                    <div class="image-caption">Распределение по отраслям</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="fade-in">
+                <p><strong>Пространственное распределение.</strong> Анализ экономико-географического положения (ЭГП) показывает, что крупные предприятия и транспортные узлы (морской порт, аэропорт, автостанции) тяготеют к прибрежной зоне и ключевым транспортным артериям. Промышленные кластеры формируются вдоль федеральных трасс.</p>
+                <div class="image-container">
+                    <img src="Images/egor_3.png" alt="Карта отраслей и транспорта">
+                    <div class="image-caption">Транспорт, крупные предприятия и кластеры отраслей</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЮЖЕТ 2 ================= -->
+        <section id="topic2" class="story-section">
+            <div class="fade-in">
+                <span class="author-tag">Сюжет 2 • Тапешкин</span>
+                <h2>Анализ рабочих мест в агломерации</h2>
+                <p>Крупнейшие предприятия агломерации сосредоточены преимущественно в Махачкале и Каспийске. Наибольшая концентрация рабочих мест связана с промышленными предприятиями и организациями транспортно-энергетического комплекса. Отдельные крупные работодатели формируют локальные центры занятости, при этом распределение предприятий по территории агломерации носит неравномерный характер.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-number">15</div><div class="stat-label">Крупнейших предприятий</div></div>
+                    <div class="stat-card"><div class="stat-number">6 672</div><div class="stat-label">Рабочих места</div></div>
+                    <div class="stat-card"><div class="stat-number">1 508</div><div class="stat-label">Максимальная численность</div></div>
+                    <div class="stat-card"><div class="stat-number">10</div><div class="stat-label">Отраслевых категорий</div></div>
+                </div>
+
+                <div class="image-container">
+                    <img src="Images/sah_1.png" alt="Карта крупнейших предприятий агломерации">
+                    <div class="image-caption">Пространственное распределение крупнейших предприятий и рабочих мест</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЮЖЕТ 3 ================= -->
+        <section id="topic3" class="story-section">
+            <div class="fade-in">
+                <span class="author-tag">Сюжет 3 • Куликов</span>
+                <h2>ОЭЗ и индустриальные парки</h2>
+                
+                <h3>Общеэкономическая ситуация в регионе с промышленностью</h3>
+                <p>Промышленный комплекс республики демонстрирует адаптацию к текущим условиям. Несмотря на небольшое снижение общего индекса в 2025 году, в 2026-м наметилась стабилизация, а финансовые показатели и зарплаты в отрасли показывают уверенный рост.</p>
+                
+                <ul class="data-list">
+                    <li><strong>ИПП в 2025 г. — 94,7%</strong> к 2024 г. (-5,3%): обрабатывающие производства — 92,9% (-7,1%); добыча полезных ископаемых — 117,1% (+17,1%).</li>
+                    <li><strong>В 1-м полугодии 2026 г. ИПП — 100,6%</strong> (признаки стабилизации).</li>
+                    <li><strong>Отгрузка промышленной продукции в 2025 г.</strong> — 108,6 млрд ₽ (+10,9%).</li>
+                    <li><strong>Стоимостной объём обрабатывающих производств:</strong> +12% за год, +177% к 2020 г.</li>
+                    <li><strong>Налоговые поступления от промышленности</strong> за 9 мес. 2025 г. — 15,06 млрд ₽ (+13,7%).</li>
+                    <li><strong>Средняя зарплата в промышленности</strong> за 11 мес. 2025 г. — 58,2 тыс. ₽ (+19,6%), более чем вдвое выше средней по республике.</li>
+                </ul>
+
+                <div class="image-container">
+                    <img src="Images/mat_1.png" alt="Индекс промышленного производства">
+                    <div class="image-caption">Динамика индекса промышленного производства</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="fade-in">
+                <h3>Промышленность в рамках Махачкалинской агломерации</h3>
+                
+                <p><strong>Индустриальные парки.</strong> Важным драйвером развития становятся площадки с готовой инфраструктурой для бизнеса:</p>
+                <ul class="data-list">
+                    <li><strong>«Эльдаг» (Махачкала):</strong> 10 резидентов, потенциал — до 412 рабочих мест; специализация — окна и двери из ПВХ, металлопрофиль, офисная мебель.</li>
+                    <li><strong>«КИППромКаспий» (Каспийск):</strong> 7 организаций; объём производства резидентов в 2024 г. — более 1,1 млрд ₽, налоги — 171,5 млн ₽.</li>
+                </ul>
+
+                <p style="margin-top: 15px;"><strong>Крупные предприятия.</strong> Якорные производства агломерации формируют значительную часть доходов:</p>
+                
+                <div class="enterprise-grid">
+                    <div class="enterprise-card"><h4>НПП «Омега»</h4><p>Доходы: 3,4 млрд ₽</p></div>
+                    <div class="enterprise-card"><h4>«Каспийский НПЗ»</h4><p>Доходы: 1,4 млрд ₽</p></div>
+                    <div class="enterprise-card"><h4>«Завод им. Гаджиева»</h4><p>Выручка: 974,8 млн ₽<br>Сотрудники: 806 чел.</p></div>
+                    <div class="enterprise-card"><h4>«Стеклопроект»</h4><p>Выручка: 731,9 млн ₽<br>Сотрудники: 78 чел.</p></div>
+                </div>
+
+                <div class="image-container" style="margin-top: 15px;">
+                    <img src="Images/mat_2.png" alt="Выручка ключевых предприятий">
+                    <div class="image-caption">Выручка/доходы ключевых предприятий агломерации</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЮЖЕТ 4 ================= -->
+        <section id="topic4" class="story-section">
+            <div class="fade-in">
+                <span class="author-tag">Сюжет 4 • Кожинов</span>
+                <h2>Коммерческая инфраструктура</h2>
+                <p>Пространственное распределение коммерческой инфраструктуры носит <strong>моноцентричный характер</strong>. Ядро максимальной плотности находится в центральной части города, вторичные очаги вытянуты вдоль береговой линии на юго-восток. Периферия характеризуется низкой плотностью и представлена преимущественно торговыми центрами и рынками.</p>
+                
+                <div class="image-container">
+                    <img src="Images/max_1.png" alt="Плотность коммерческой инфраструктуры">
+                    <div class="image-caption">Плотность и структура коммерческой инфраструктуры</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="content-row fade-in">
+                <div class="text-col">
+                    <h3>Торговые центры</h3>
+                    <div class="badge-container">
+                        <span class="badge">42 объекта</span>
+                        <span class="badge star">★ Средний рейтинг: 4,4</span>
+                    </div>
+                    <p>Торговые центры демонстрируют выраженную концентрацию в центральной зоне и вторичный кластер на юго-востоке. За пределами этих двух скоплений торговые центры встречаются реже. Размах рейтинга составляет от 3,8 до 5,0.</p>
+                </div>
+                <div class="image-col">
+                    <div class="image-container">
+                        <img src="Images/max_2.png" alt="Карта торговых центров">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="content-row reverse fade-in">
+                <div class="text-col">
+                    <h3>Рынки</h3>
+                    <div class="badge-container">
+                        <span class="badge">15 объектов</span>
+                        <span class="badge star">★ Средний рейтинг: 4,4</span>
+                    </div>
+                    <p>Рынки приурочены к центральному узлу и вокзальной зоне; крупнейший из них — 2-й Рынок. За пределами центральной зоны рынки стоят поодиночке, в том числе в Каспийске. Размах рейтинга составляет от 4,1 до 4,7.</p>
+                </div>
+                <div class="image-col">
+                    <div class="image-container">
+                        <img src="Images/max_3.png" alt="Карта рынков">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="content-row fade-in">
+                <div class="text-col">
+                    <h3>Гостиницы</h3>
+                    <div class="badge-container">
+                        <span class="badge">182 объекта</span>
+                        <span class="badge star">★ Средний рейтинг: 4,5</span>
+                    </div>
+                    <p>Гостиницы образуют наиболее плотную сеть в центральной части города. От центра цепочка гостиниц продолжается вдоль побережья на юго-восток. Размах рейтинга — от 1,5 до 5,0.</p>
+                </div>
+                <div class="image-col">
+                    <div class="image-container">
+                        <img src="Images/max_4.png" alt="Карта гостиниц">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="content-row reverse fade-in">
+                <div class="text-col">
+                    <h3>Магазины</h3>
+                    <div class="badge-container">
+                        <span class="badge">95 объектов</span>
+                        <span class="badge star">★ Средний рейтинг: 4,7</span>
+                    </div>
+                    <p>Магазины покрывают центральную зону и прилегающие районы. Дальше от центра магазины расположены реже, особенно на южной периферии. Размах рейтинга — от 2,4 до 5,0.</p>
+                </div>
+                <div class="image-col">
+                    <div class="image-container">
+                        <img src="Images/max_5.png" alt="Карта магазинов">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЮЖЕТ 5 ================= -->
+        <section id="topic5" class="story-section">
+            <div class="fade-in">
+                <span class="author-tag">Сюжет 5 • Зарипов</span>
+                <h2>Влияние рельефа на планировку агломерации</h2>
+                
+                <div class="badge-container" style="margin-bottom: 15px;">
+                    <span class="badge geo-blue">Низшая отметка: -29 м</span>
+                    <span class="badge geo-red">Высшая точка: 745 м</span>
+                </div>
+
+                <p>Природные условия задают линейную конфигурацию агломерации, удерживая застройку в узком приморском коридоре. С востока рост блокирует Каспийское море, с запада — крутые оползневые склоны горы Тарки-Тау и хребта Нарат-Тюбе.</p>
+                
+                <div class="image-container">
+                    <img src="Images/Alm_1.png" alt="Схема рельефа агломерации">
+                    <div class="image-caption">Схема влияния рельефа на планировочную структуру</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="content-row fade-in">
+                <div class="text-col">
+                    <h3>Поперечный Профиль 1 (10 км)</h3>
+                    <p>Профиль подтверждает наличие естественного барьера: после резкого сброса высот от плато (700 м) рельеф выполаживается только на отметках от +30 до -29 м. Это оставляет для города полосу шириной всего около <strong>5 км</strong>.</p>
+                </div>
+                <div class="image-col">
+                    <div class="image-container">
+                        <img src="Images/Alm_2.png" alt="Поперечный профиль рельефа">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="content-row reverse fade-in">
+                <div class="text-col">
+                    <h3>Продольный Профиль 2 (42,5 км)</h3>
+                    <p>Единственные направления для развития — северо-запад и юго-восток. На севере (0–20 км) и юго-востоке за Каспийском (32–42,5 км) профиль фиксирует плоскую низменность, где застройка свободно вытягивается вдоль берега, прерываясь лишь небольшим подъемом предгорий в центре.</p>
+                </div>
+                <div class="image-col">
+                    <div class="image-container">
+                        <img src="Images/Alm_3.png" alt="Продольный профиль рельефа">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="fade-in">
+                <div class="conclusion-box">
+                    Таким образом, перепад высот от -29 м до 745 м вынуждает агломерацию развиваться исключительно линейно вдоль береговой линии.
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ФИНАЛЬНАЯ СТРАНИЦА ================= -->
+        <section id="conclusion" class="final-section fade-in">
+            <h2>Спасибо за внимание!</h2>
+            <p>Махачкалинско-Каспийская агломерация — это сложный, динамично развивающийся организм, где экономические драйверы, промышленный потенциал, коммерческая инфраструктура и уникальный природный рельеф формируют единую пространственную структуру.</p>
+            
+            <h3 style="border: none; margin-bottom: 8px; color: #666; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">Над проектом работали:</h3>
+            
+            <div class="authors-list">
+                <div class="author-item">Зубенко</div>
+                <div class="author-item">Тапешкин</div>
+                <div class="author-item">Куликов</div>
+                <div class="author-item">Кожинов</div>
+                <div class="author-item">Зарипов</div>
+            </div>
+
+            <div class="university-info">
+                Проект выполнен группой <strong>КГИ-б-о-23-1</strong><br>
+                Северо-Кавказского федерального университета<br>
+                в рамках дисциплины «Территориальное планирование и проектирование».
+            </div>
+
+            <a href="#home" class="btn-top">Вернуться в начало ↑</a>
+        </section>
+
+    </main>
+
+    <!-- Скрипт для появления элементов при скролле и подсветки меню -->
+    <script>
+        // Анимация появления
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Подсветка активного пункта меню (исправлено для подразделов без id)
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = 'home';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (section.id && pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.id;
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
